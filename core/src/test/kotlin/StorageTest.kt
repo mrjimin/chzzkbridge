@@ -20,7 +20,7 @@ class StorageTest {
         Files.write(file, old)
         TokenVault(directory)
         val text = Files.readString(file)
-        assertEquals(java.util.HexFormat.of().formatHex(old), text)
+        assertEquals(HexFormat.of().formatHex(old), text)
         TokenVault(directory)
         assertEquals(text, Files.readString(file))
     }

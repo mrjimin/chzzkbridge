@@ -38,7 +38,7 @@ object RewardParser {
 
         val shared = root["common"] as? Map<*, *>
         fun ids(name: String): List<String> {
-            val (known, unknown) = (shared?.get(name) as? List<*>).orEmpty().map { it.toString() }
+            val [known, unknown] = (shared?.get(name) as? List<*>).orEmpty().map { it.toString() }
                 .partition { it in actions }
             unknown.forEach { warn("common.$name: unknown action '$it'") }
             return known

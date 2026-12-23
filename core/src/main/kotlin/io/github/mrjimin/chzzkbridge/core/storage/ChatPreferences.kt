@@ -10,7 +10,7 @@ class ChatPreferences(directory: Path) {
     private val file = directory.resolve("chat-off")
     private val hidden = ConcurrentHashMap.newKeySet<UUID>().apply {
         if (Files.exists(file)) {
-            Files.readAllLines(file).forEach { line -> runCatching { add(UUID.fromString(line)) } }
+            Files.readAllLines(file).forEach { line -> val _ = runCatching { add(UUID.fromString(line)) } }
         }
     }
 
