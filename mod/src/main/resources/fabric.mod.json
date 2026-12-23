@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "chzzkbridge",
+  "version": "1.0.0",
+  "name": "ChzzkBridge",
+  "icon": "assets/chzzkbridge/icon.png",
+  "authors": ["mrjimin"],
+  "environment": "client",
+  "entrypoints": {
+    "client": [{ "adapter": "kotlin", "value": "io.github.mrjimin.chzzkbridge.mod.ChzzkBridgeClient" }],
+    "modmenu": [{ "adapter": "kotlin", "value": "io.github.mrjimin.chzzkbridge.mod.ModMenuIntegration" }]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*",
+    "fabric-language-kotlin": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}

@@ -1,0 +1,6 @@
+rewards:
+  subscription:
+    any:
+      match: dynamic
+      amount: 0
+      actions: [subscribed]

@@ -1,0 +1,7 @@
+{
+  "id": "chzzkbridge",
+  "name": "ChzzkBridge",
+  "version": "1.0.0",
+  "authors": ["mrjimin"],
+  "main": "io.github.mrjimin.chzzkbridge.velocity.ChzzkBridgeVelocity"
+}

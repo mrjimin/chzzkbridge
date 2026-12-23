@@ -1,0 +1,41 @@
+# 조건별 보상과 별개로 항상 먼저 실행하는 액션
+# video: 영상 후원. 비우면 donation을 사용. {message}는 영상 제목
+common:
+  donation: [donation-alert]
+  video: [video-alert]
+  subscription: [subscription-alert]
+  quiz: [quiz-alert]
+
+actions:
+  donation-alert:
+    steps:
+      - type: title
+        title: "<gold>{donor}"
+        subtitle: "{amount}치즈 후원"
+      - type: sound
+        sound: minecraft:entity.experience_orb.pickup
+      - type: message
+        text: "<#00ffa3>[후원]</#00ffa3> <white>{donor}</white> <gold>{amount}치즈</gold> <gray>{message}"
+  video-alert:
+    steps:
+      - type: title
+        title: "<gold>{donor}"
+        subtitle: "{amount}치즈 영상 후원"
+      - type: sound
+        sound: minecraft:entity.experience_orb.pickup
+      - type: message
+        text: "<#00ffa3>[영상 후원]</#00ffa3> <white>{donor}</white> <gold>{amount}치즈</gold> <gray>{message}"
+  subscription-alert:
+    steps:
+      - type: title
+        title: "<aqua>{donor}"
+        subtitle: "{months}개월 구독"
+      - type: sound
+        sound: minecraft:entity.player.levelup
+      - type: message
+        text: "<#00ffa3>[구독]</#00ffa3> <white>{donor}</white> <aqua>{months}개월</aqua>"
+  quiz-alert:
+    steps:
+      - type: message
+        text: "<yellow>[퀴즈] {donor}님 정답: <white>{message}"
+        broadcast: true

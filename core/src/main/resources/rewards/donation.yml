@@ -1,0 +1,21 @@
+rewards:
+  donation:
+    support:
+      match: dynamic
+      amount: 1000
+      mode: all
+      actions: [bread]
+    lucky:
+      match: dynamic
+      amount: 10000
+      mode: equal
+      actions: [speed, jackpot]
+    roulette:
+      enabled: true
+      match: static
+      amount: 5000
+      mode: weighted
+      actions:
+        - { id: jackpot, weight: 5 }
+        - { id: bread, weight: 65 }
+        - { id: nothing, weight: 30 }

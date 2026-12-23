@@ -1,0 +1,20 @@
+name: ChzzkBridge
+version: '1.0.0'
+main: io.github.mrjimin.chzzkbridge.paper.ChzzkBridgePaper
+api-version: '26.3'
+authors: [mrjimin]
+# jar에 넣지 않고 서버가 Maven Central에서 내려받음
+libraries:
+  - io.github.mrjimin:chzzk4k-session:0.1.0
+  - org.jetbrains.kotlin:kotlin-stdlib:2.5.0
+commands:
+  chzzk:
+    description: 치지직 연동 (plugin 타입)
+    aliases: [치지직]
+  chzzkadmin:
+    description: 치지직 관리 (plugin 타입)
+    aliases: [chzzk관리, 치지직관리]
+    permission: chzzkbridge.admin
+permissions:
+  chzzkbridge.admin:
+    default: op

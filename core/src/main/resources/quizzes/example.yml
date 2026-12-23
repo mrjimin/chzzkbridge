@@ -1,0 +1,8 @@
+# quizzes 폴더의 모든 .yml을 읽음. actions에는 rewards 폴더의 액션 id를 적음
+# 시청자가 치지직 채팅에 "!정답 답"을 가장 먼저 맞게 치면 성공 (띄어쓰기, 대소문자 무시)
+quizzes:
+  capital:
+    question: "대한민국의 수도는?"
+    answers: [서울, seoul]
+    time: 60
+    actions: [bread]
