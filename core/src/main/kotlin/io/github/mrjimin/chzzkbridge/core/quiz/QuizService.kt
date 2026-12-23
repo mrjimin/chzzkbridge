@@ -46,11 +46,11 @@ class QuizService(
 
     /** 1초마다 호출 */
     fun tick() {
-        runner.expired().forEach { (player, quiz) -> announce(player, "quiz-timeout", "answer" to quiz.answers.first()) }
+        runner.expired().forEach { [player, quiz] -> announce(player, "quiz-timeout", "answer" to quiz.answers.first()) }
     }
 
     fun onChat(streamer: UUID, senderId: String, nickname: String, chat: String) {
-        val (quiz, answer) = runner.answer(streamer, chat) ?: return
+        val [quiz, answer] = runner.answer(streamer, chat) ?: return
         announce(streamer, "quiz-winner", "donor" to queue.policy.censor(nickname))
         queue.record(streamer) {
             Message.Deliver(

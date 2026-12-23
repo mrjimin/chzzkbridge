@@ -37,7 +37,7 @@ class CommandsTest {
         assertEquals(listOf("roulette"), suggest("확률 "))
         assertEquals(listOf("켜기", "끄기"), Commands.suggestUser(listOf("채팅", "")))
         // 퀴즈가 없으면 명령어도 보이지 않음
-        assertEquals(emptyList<String>(), Commands.suggestUser(listOf("퀴")))
+        assertEquals(Commands.suggestUser(listOf("퀴")), emptyList<String>())
         assertEquals(listOf("퀴즈"), Commands.suggestUser(listOf("퀴"), quiz = true))
         assertEquals(emptyList<String>(), Commands.suggestAdmin(listOf("퀴"), context.copy(quiz = false)))
         assertEquals(listOf("10", "20", "50"), Commands.suggestUser(listOf("기록", "")))

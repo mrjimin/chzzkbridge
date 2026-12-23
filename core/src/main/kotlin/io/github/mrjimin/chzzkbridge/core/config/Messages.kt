@@ -24,7 +24,7 @@ class Messages(private val values: Map<String, String>) {
     private fun fill(template: String, args: Array<out Pair<String, Any?>>, clean: (String) -> String) =
         Placeholders.fill(
             template,
-            args.associate { (name, value) -> name to if (value is Markup) value.value else clean(value.toString()) },
+            args.associate { [name, value] -> name to if (value is Markup) value.value else clean(value.toString()) },
         )
 
     private fun escape(value: String) = value.replace("\\", "＼").replace("<", "\\<")

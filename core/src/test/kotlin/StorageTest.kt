@@ -14,15 +14,15 @@ class StorageTest {
 
     @Test
     fun convertsOldBinaryKeyToText() {
-        val directory = java.nio.file.Files.createTempDirectory("key")
+        val directory = Files.createTempDirectory("key")
         val file = directory.resolve("secret.key")
         val old = ByteArray(32) { (it * 7).toByte() }
-        java.nio.file.Files.write(file, old)
+        Files.write(file, old)
         TokenVault(directory)
-        val text = java.nio.file.Files.readString(file)
+        val text = Files.readString(file)
         assertEquals(java.util.HexFormat.of().formatHex(old), text)
         TokenVault(directory)
-        assertEquals(text, java.nio.file.Files.readString(file))
+        assertEquals(text, Files.readString(file))
     }
 
     @Test

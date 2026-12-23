@@ -48,9 +48,9 @@ fun loadQuizzes(directory: Path, knownActions: Collection<String>, warn: (String
     val folder = directory.resolve("quizzes")
     if (!Files.exists(folder)) saveDefault(directory, "quizzes/example.yml")
     val entries = LinkedHashMap<String, Any?>()
-    ymlFiles(folder).forEach { (name, path) ->
+    ymlFiles(folder).forEach { [name, path] ->
         val root = runCatching { readYaml(path) }.getOrElse { throw IllegalStateException("$name: ${it.message}", it) }
-        (root["quizzes"] as? Map<*, *>)?.forEach { (id, body) ->
+        (root["quizzes"] as? Map<*, *>)?.forEach { [id, body] ->
             if (entries.putIfAbsent(id.toString(), body) != null) warn("$name: duplicate quiz id '$id'")
         }
     }

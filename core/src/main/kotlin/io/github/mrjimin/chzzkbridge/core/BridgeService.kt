@@ -90,7 +90,7 @@ class BridgeService(
         quiz.tick()
         // 연동한 스트리머가 모드 없이 들어오면 이유를 한 번 알림
         val now = System.currentTimeMillis()
-        unconfirmed.forEach { (player, since) ->
+        unconfirmed.forEach { [player, since] ->
             if (now - since >= MOD_WAIT_MS && unconfirmed.remove(player) != null &&
                 !isAllowed(player) && sessions.channelName(player) != null
             ) {
@@ -210,7 +210,7 @@ class BridgeService(
     fun isAdmin(player: UUID) = player in settings.admins
 
     private fun sendFeed(player: UUID, event: Message.Deliver) {
-        val (kind, value) = when (event.kind) {
+        val [kind, value] = when (event.kind) {
             EventKind.DONATION -> FeedKind.DONATION to event.amount
             EventKind.SUBSCRIPTION -> FeedKind.SUBSCRIPTION to event.months
             EventKind.QUIZ -> return

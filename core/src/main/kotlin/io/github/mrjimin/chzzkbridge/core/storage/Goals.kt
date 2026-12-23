@@ -16,8 +16,8 @@ class Goals(directory: Path) {
     init {
         if (Files.exists(file)) {
             Files.readAllLines(file).forEach { line ->
-                runCatching {
-                    val (player, current, target, title) = line.split('\t', limit = 4)
+                val _ = runCatching {
+                    val [player, current, target, title] = line.split('\t', limit = 4)
                     goals[UUID.fromString(player)] = Goal(title, current.toInt(), target.toInt())
                 }
             }

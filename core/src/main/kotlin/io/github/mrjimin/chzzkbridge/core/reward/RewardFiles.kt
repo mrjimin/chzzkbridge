@@ -18,9 +18,9 @@ private class Parts {
         merged.actions.putAll(base.actions)
         merged.actions.putAll(actions)
         merged.donation.putAll(donation)
-        base.donation.forEach { (id, body) -> merged.donation.putIfAbsent(id, body) }
+        base.donation.forEach { [id, body] -> merged.donation.putIfAbsent(id, body) }
         merged.subscription.putAll(subscription)
-        base.subscription.forEach { (id, body) -> merged.subscription.putIfAbsent(id, body) }
+        base.subscription.forEach { [id, body] -> merged.subscription.putIfAbsent(id, body) }
         merged.common.putAll(base.common)
         merged.common.putAll(common)
     }
@@ -38,13 +38,13 @@ private class Parts {
 /** 폴더의 모든 .yml을 하나로 합침. 한 파일이라도 읽지 못하면 예외 */
 private fun readParts(folder: Path, read: (Path) -> Map<*, *>, warn: (String) -> Unit): Parts {
     val parts = Parts()
-    ymlFiles(folder).forEach { (name, path) ->
+    ymlFiles(folder).forEach { [name, path] ->
         val root = runCatching { read(path) }.getOrElse { throw IllegalStateException("$name: ${it.message}", it) }
 
         fun merge(target: MutableMap<String, Any?>, section: Any?, label: String) {
             if (section == null) return
             if (section !is Map<*, *>) return warn("$name: '$label' must be a map")
-            section.forEach { (id, body) ->
+            section.forEach { [id, body] ->
                 if (target.containsKey(id.toString())) warn("$name: duplicate id '$id' in $label")
                 else target[id.toString()] = body
             }
@@ -54,7 +54,7 @@ private fun readParts(folder: Path, read: (Path) -> Map<*, *>, warn: (String) ->
         val rewards = root["rewards"] as? Map<*, *>
         merge(parts.donation, rewards?.get("donation"), "rewards.donation")
         merge(parts.subscription, rewards?.get("subscription"), "rewards.subscription")
-        (root["common"] as? Map<*, *>)?.forEach { (kind, ids) ->
+        (root["common"] as? Map<*, *>)?.forEach { [kind, ids] ->
             parts.common.getOrPut(kind.toString()) { mutableListOf() }.addAll((ids as? List<*>).orEmpty())
         }
     }
@@ -92,7 +92,7 @@ fun ymlFiles(folder: Path): List<Pair<String, Path>> {
     if (!Files.isDirectory(folder)) return emptyList()
     return Files.walk(folder).use { paths -> paths.filter { Files.isRegularFile(it) }.toList() }
         .map { it.relativeTo(folder).invariantSeparatorsPathString to it }
-        .filter { (name, _) -> name.endsWith(".yml") || name.endsWith(".yaml") }
-        .filter { (name, _) -> name.split('/').none { it.startsWith("_") || it.startsWith(".") } }
+        .filter { [name, _] -> name.endsWith(".yml") || name.endsWith(".yaml") }
+        .filter { [name, _] -> name.split('/').none { it.startsWith("_") || it.startsWith(".") } }
         .sortedBy { it.first }
 }

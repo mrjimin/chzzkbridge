@@ -186,7 +186,7 @@ class StreamerSessions(
             }
         } catch (e: CancellationException) {
             throw e
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             logger.warn("Failed to revoke the token of {}", player)
         }
     }
@@ -232,7 +232,7 @@ class StreamerSessions(
                     break
                 } catch (e: CancellationException) {
                     throw e
-                } catch (e: ChzzkException.Unauthorized) {
+                } catch (_: ChzzkException.Unauthorized) {
                     expire(player)
                     return@coroutineScope
                 } catch (e: Exception) {

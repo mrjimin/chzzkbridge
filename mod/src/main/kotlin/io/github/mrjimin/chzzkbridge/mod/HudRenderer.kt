@@ -47,7 +47,7 @@ object HudRenderer {
         graphics.pose().translate(x, y)
         graphics.pose().scale(scale)
         if (goal != null) drawGoal(graphics, goal, settings, width)
-        wrapped.forEachIndexed { index, (line, alpha) ->
+        wrapped.forEachIndexed { index, [line, alpha] ->
             val top = goalHeight + PADDING + index * lineHeight
             val background = (settings.background * 255 / 100 * alpha).toInt()
             if (background > 0) graphics.fill(0, top - 1, width, top + lineHeight - 1, background shl 24)

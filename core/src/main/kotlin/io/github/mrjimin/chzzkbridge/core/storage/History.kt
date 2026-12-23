@@ -30,10 +30,15 @@ class History(private val directory: Path, private val keep: Int = 500) {
         val events = LinkedHashMap<String, HistoryEntry>()
         Files.readAllLines(file).forEach { line ->
             val fields = line.split('\t')
-            runCatching {
+            val _ = runCatching {
                 if (fields[0] == "E") {
                     val event = Message.History(
-                        fields[1], EventKind.valueOf(fields[2]), fields[5], fields[3].toInt(), fields[4].toInt(), fields[6],
+                        fields[1],
+                        EventKind.valueOf(fields[2]),
+                        fields[5],
+                        fields[3].toInt(),
+                        fields[4].toInt(),
+                        fields[6],
                         fields.getOrElse(7) { "" },
                     )
                     events[event.id] = HistoryEntry(event, HistoryState.PENDING)

@@ -178,7 +178,7 @@ class AdminCommands(
             "chance-title", "id" to id, "match" to reward.match.words[0], "amount" to reward.amount,
             "mode" to reward.mode.words[0],
         )
-        val lines = rewards.chances(reward).map { (action, chance) ->
+        val lines = rewards.chances(reward).map { [action, chance] ->
             reply.text("chance-line", "action" to action, "percent" to "%.1f".format(chance * 100))
         }
         reply.block(listOf(header) + lines)
@@ -187,7 +187,7 @@ class AdminCommands(
     private fun list(reply: Reply) {
         val linked = sessions.linked()
         val header = reply.text(if (pause.isPaused) "list-paused" else "list-header", "count" to linked.size)
-        val lines = linked.map { (player, channel) ->
+        val lines = linked.map { [player, channel] ->
             val state = content.messages.markup(if (sessions.isConnected(player)) "connected" else "disconnected")
             reply.text("list-line", "channel" to channel, "state" to state, "count" to queue.size(player), "uuid" to player)
         }
@@ -209,8 +209,7 @@ class AdminCommands(
 
     private fun quiz(call: Invocation) {
         val reply = call.reply
-        val action = Commands.quiz(call.args.getOrNull(1))
-        if (action == null) return reply("admin-quiz-usage")
+        val action = Commands.quiz(call.args.getOrNull(1)) ?: return reply("admin-quiz-usage")
         val player = call.require(2, "admin-quiz-usage") ?: return
         when (action) {
             QuizAction.START ->
